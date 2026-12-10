@@ -4,7 +4,7 @@ Store Home Assistant backups in your personal Drime workspace. Drime Backup adds
 
 ## Install manually
 
-1. Download `Drime-Backup-0.3.2.zip` from the [GitHub release](https://github.com/johanolfert/drime-home-assistant/releases/tag/v0.3.2). You can also copy the integration from the source tree.
+1. Download `Drime-Backup-0.3.2.zip` from [Downloads](https://github.com/johanolfert/drime-home-assistant/blob/main/downloads/Drime-Backup-0.3.2.zip). On GitHub, choose **Download raw file**. You can also copy the integration from the source tree.
 2. Extract the archive and copy the `drime_backup` folder into `custom_components` in your Home Assistant configuration directory. Create `custom_components` if needed. The resulting file path should be `<config>/custom_components/drime_backup/manifest.json`, with `configuration.yaml` in `<config>`.
 3. Restart Home Assistant Core. Go to **Settings → Devices & services → Add integration**, then choose **Drime Backup**. If Drime Backup is already installed, open its integration page and select **Add account**.
 4. Choose one of the two connection methods below. For updates, replace the integration files and restart Core. Your existing connection can continue using its current settings.
