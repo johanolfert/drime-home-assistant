@@ -48,4 +48,4 @@ To restore during onboarding, download the `.tar` archive from Drime and upload 
 
 ## Source code
 
-The integration files are listed in the repository root. The release ZIP places them under `custom_components/drime_backup/`, with `icon.png` in `brand/` and `en.json` in `translations/`.
+The integration files are in [`custom_components/drime_backup/`](custom_components/drime_backup/).
