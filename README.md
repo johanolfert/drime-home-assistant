@@ -48,4 +48,4 @@ To restore during onboarding, download the `.tar` archive from Drime and upload 
 
 ## Source code
 
-The Home Assistant integration files are on the [source branch](https://github.com/johanolfert/drime-home-assistant/tree/source/custom_components/drime_backup).
+The integration files are listed in the repository root. The release ZIP places them under `custom_components/drime_backup/`, with `icon.png` in `brand/` and `en.json` in `translations/`.
