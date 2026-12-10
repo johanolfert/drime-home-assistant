@@ -6,6 +6,12 @@ Drime Backup adds your personal Drime workspace as a destination in **Settings �
 
 ## Installation
 
+### Install from Marketplace
+
+Open Drime Backup as a custom repository in Home Assistant Marketplace, select **Install**, and follow the prompts. The shortcut also opens HACS on older Home Assistant versions.
+
+[![Open Drime Backup in Home Assistant Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=johanolfert&repository=drime-home-assistant&category=integration)
+
 ### Install manually
 
 1. Download the Drime Backup ZIP under **Assets**. [Latest release](https://github.com/johanolfert/drime-home-assistant/releases/latest)
@@ -17,6 +23,8 @@ To update, copy the new integration files into the same location and restart Cor
 ## Configuration
 
 Open **Settings → Devices & services → Add integration** and select **Drime Backup**. To connect another account, open the integration page and select **Add account**.
+
+[![Add Drime Backup to Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=drime_backup)
 
 ### Sign in with Drime
 

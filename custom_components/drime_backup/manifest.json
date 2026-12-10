@@ -6,6 +6,7 @@
   "dependencies": ["application_credentials", "backup"],
   "documentation": "https://docs.drime.cloud/introduction",
   "integration_type": "service",
+  "issue_tracker": "https://github.com/johanolfert/drime-home-assistant/issues",
   "iot_class": "cloud_polling",
-  "version": "0.3.2"
+  "version": "0.3.3"
 }
