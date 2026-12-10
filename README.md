@@ -1,39 +1,51 @@
 # Drime Backup for Home Assistant
 
-Store Home Assistant backups in your personal Drime workspace. Drime Backup adds a storage location under **Settings → System → Backups**, where Home Assistant manages encryption, scheduled backups, retention and restore.
+Drime Backup adds your personal Drime workspace as a destination in **Settings → System → Backups**. Use Home Assistant to create encrypted backups, schedule them, manage retention, and download them for recovery.
 
-## Install manually
+---
 
-1. Download `Drime-Backup-0.3.2.zip` from [GitHub Releases](https://github.com/johanolfert/drime-home-assistant/releases/tag/v0.3.2) under **Assets**. You can also copy the integration from the source tree.
-2. Extract the archive and copy the `drime_backup` folder into `custom_components` in your Home Assistant configuration directory. Create `custom_components` if needed. The resulting file path should be `<config>/custom_components/drime_backup/manifest.json`, with `configuration.yaml` in `<config>`.
-3. Restart Home Assistant Core. Go to **Settings → Devices & services → Add integration**, then choose **Drime Backup**. If Drime Backup is already installed, open its integration page and select **Add account**.
-4. Choose one of the two connection methods below. For updates, replace the integration files and restart Core. Your existing connection can continue using its current settings.
+## Installation
 
-## Connect using Drime sign-in
+### Install manually
 
-1. In the **Drime Developer Console**, create an application named **Home Assistant Backups**. Choose **A website or a server** and **A folder of its own**. [Drime Developer Console](https://app.drime.cloud/developers)
-2. In the Drime app’s **Settings**, add exactly `https://my.home-assistant.io/redirect/oauth` as a redirect URL. In **Permissions**, enable `files.read`, `files.write` and `folders.write`. Enable `analytics.read` as well if you want storage readings. [Drime OAuth setup](https://docs.drime.cloud/oauth/overview.md)
-3. Copy the client ID and secret from Drime. In Home Assistant, choose **Sign in with Drime** and enter these values in its application credentials prompt. You can also enter them under **Settings → Devices & services → ⋮ → Application credentials**. Keep the secret in Home Assistant. [Home Assistant Application Credentials](https://www.home-assistant.io/integrations/application_credentials/)
-4. Sign in on Drime, select **Authorize**, then choose **Link account** if My Home Assistant prompts you. If asked for an instance URL, enter the address you normally use to open your own Home Assistant.
-5. Accept the suggested backup folder name or choose your own. Your backups will appear under `Applications/<app name>/<backup folder>` in Drime. Record the app and folder names so you can reconnect later.
+1. Download the Drime Backup ZIP under **Assets**. [Latest release](https://github.com/johanolfert/drime-home-assistant/releases/latest)
+2. Extract the ZIP into your Home Assistant configuration directory. Confirm that `custom_components/drime_backup/manifest.json` is under the same directory as `configuration.yaml`.
+3. Restart Home Assistant Core.
 
-## Connect using a personal API token
+To update, copy the new integration files into the same location and restart Core.
 
-1. In Drime, go to **Settings → Developers → API access tokens → Create token**. Choose **Restricted** and set **Files** and **Folders** to **Write**. Grant **Analytics** access if you want storage readings. [Drime API tokens](https://drime.cloud/support/integrations-and-api/api-tokens)
-2. In the integration setup, choose **Use an API token**, paste the token into Home Assistant and confirm the backup folder name. Backups appear under `Home Assistant/<backup folder>` in your personal Drime workspace.
+## Configuration
 
-## Verify backups and enable the schedule
+Open **Settings → Devices & services → Add integration** and select **Drime Backup**. To connect another account, open the integration page and select **Add account**.
 
-1. Open **Settings → System → Backups** and create a manual backup. Select **Drime Backup** as a destination and enable encryption.
-2. Wait for the backup to finish. Confirm it appears in Drime, then download it from Home Assistant using the Drime location to confirm it can be retrieved.
-3. Enable **Drime Backup** as a location in Home Assistant’s automatic backup settings. Save the Home Assistant backup emergency kit somewhere you can access if Home Assistant is offline. [Home Assistant backup guide](https://www.home-assistant.io/common-tasks/general/backups/)
+### Sign in with Drime
 
-## Check storage and manage the connection
+1. Create a Drime application named **Home Assistant Backups**. Choose **A website or a server** and **A folder of its own**. [Drime Developer Console](https://app.drime.cloud/developers)
+2. In the app’s **Settings**, add `https://my.home-assistant.io/redirect/oauth` as the redirect URL. In **Permissions**, enable `files.read`, `files.write`, and `folders.write`. [Drime OAuth setup](https://docs.drime.cloud/oauth/overview.md)
+3. Choose **Sign in with Drime** in Home Assistant. Enter the app’s client ID and secret when prompted. You can also add them under **Settings → Devices & services → ⋮ → Application credentials**.
+4. Sign in on Drime and select **Authorize**. Select **Link account** if My Home Assistant prompts you. If asked for your instance URL, use the address you normally use to open Home Assistant.
+5. Confirm the backup folder name. Drime stores your backups under `Applications/<app name>/<backup folder>`.
 
-- The Drime Backup service displays drive state, used storage and remaining storage. If browser sign-in shows **Storage permission required**, enable `analytics.read` in the Drime developer console and choose **Reconfigure → Connect storage diagnostics** from the integration entry menu. Sign in again and approve **See your usage statistics**.
-- **Reconfigure → Rename backup folder** renames the existing folder. The options gear controls permanent deletion. With permanent deletion off, removed backup files go to Drime Trash.
-- If setup reports that the account is already configured, use the existing entry. Use **Reconfigure** for its folder and storage settings.
+### Use a personal API token
 
-## Recover a backup
+1. In Drime, open **Settings → Developers → API access tokens → Create token**. Choose **Restricted** and set **Files** and **Folders** to **Write**. [Drime API token setup](https://drime.cloud/support/integrations-and-api/api-tokens)
+2. Choose **Use an API token** in Home Assistant, paste the token, and confirm the backup folder name. Drime stores your backups under `Home Assistant/<backup folder>`.
 
-Download the `.tar` file from Drime and upload it during Home Assistant onboarding. You will need the emergency kit’s encryption key for an encrypted backup. To reconnect to an existing backup folder from a running Home Assistant instance, use the same Drime account, connection method and folder name. For browser sign-in, use the same Drime app registration. Keep the adjacent `.metadata.json` files in Drime so the integration can list those backups in Home Assistant.
+---
+
+## Backups and recovery
+
+1. Create a manual backup under **Settings → System → Backups**. Enable encryption and select **Drime Backup** as a destination.
+2. After it finishes, confirm the backup appears in Drime and download it through Home Assistant to verify retrieval.
+3. Add Drime to your automatic backup locations and save the emergency kit somewhere accessible if Home Assistant is offline. [Home Assistant backup guide](https://www.home-assistant.io/common-tasks/general/backups/)
+
+To restore during onboarding, download the `.tar` archive from Drime and upload it to Home Assistant. For encrypted backups, use the key from your emergency kit. To reconnect an existing backup folder, use the same account, connection method, and folder name. For browser sign-in, reuse the same Drime application. Keep the accompanying `.metadata.json` files in Drime so Home Assistant can list the backups after reconnection.
+
+## Storage and options
+
+- **Storage permission required** appears when Drime’s usage figures are unavailable. For browser sign-in, enable `analytics.read` in the developer console, then select **Reconfigure → Connect storage diagnostics** and approve **See your usage statistics**. For API tokens, grant **Analytics** access.
+- **Reconfigure → Rename backup folder** renames the existing folder. The integration’s options gear controls permanent deletion. With that option off, deleted backups go to Drime Trash.
+
+## Source code
+
+The Home Assistant integration files are on the [source branch](https://github.com/johanolfert/drime-home-assistant/tree/source/custom_components/drime_backup).
